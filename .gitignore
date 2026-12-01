@@ -1,0 +1,29 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*credentials*.json
+
+# Python virtual environments, local lockfiles & caches
+.venv/
+uv.lock
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+dist/
+build/
+
+# Local SQLite and runtime data
+data/
+*.db
+*.sqlite*
+
+# Terraform state and local variable files
+.terraform/
+*.tfstate*
+*.tfvars
+!terraform.tfvars.example

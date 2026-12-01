@@ -1,0 +1,18 @@
+# Runtime and GCP dependencies for `adk deploy cloud_run` and `adk deploy agent_engine`.
+# Keep synchronized with [project.dependencies] and [project.optional-dependencies.gcp]
+# in ../pyproject.toml.
+
+# Core runtime dependencies
+google-adk>=1.15.0,<3.0.0
+pydantic>=2.8
+pydantic-settings>=2.4
+sqlalchemy[asyncio]>=2.0
+aiosqlite>=0.20
+opentelemetry-api>=1.25
+opentelemetry-sdk>=1.25
+
+# GCP production extras ([gcp])
+google-cloud-secret-manager>=2.20
+google-cloud-dlp>=3.18
+opentelemetry-exporter-gcp-trace>=1.6
+opentelemetry-exporter-otlp>=1.25

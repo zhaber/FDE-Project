@@ -1,0 +1,67 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "voyager-concierge"
+version = "0.1.0"
+description = "Production-hardened multi-agent travel concierge built with Google ADK-Python."
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+license = { text = "Apache-2.0" }
+dependencies = [
+  "google-adk>=1.15.0,<3.0.0",
+  "pydantic>=2.8",
+  "pydantic-settings>=2.4",
+  "sqlalchemy[asyncio]>=2.0",
+  "aiosqlite>=0.20",
+  "opentelemetry-api>=1.25",
+  "opentelemetry-sdk>=1.25",
+]
+
+[project.optional-dependencies]
+gcp = [
+  "google-cloud-secret-manager>=2.20",
+  "google-cloud-dlp>=3.18",
+  "opentelemetry-exporter-gcp-trace>=1.6",
+  "opentelemetry-exporter-otlp>=1.25",
+]
+eval = [
+  "google-adk[eval]>=1.15.0,<3.0.0",
+]
+dev = [
+  "pytest>=8.3",
+  "pytest-asyncio>=0.24",
+  "ruff>=0.7",
+  "mypy>=1.11",
+  "pyyaml>=6.0",
+  "types-PyYAML",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["voyager_concierge"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "W"]
+
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+ignore_missing_imports = true

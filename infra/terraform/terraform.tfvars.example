@@ -1,0 +1,23 @@
+# Example Terraform variables for Voyager Concierge.
+# Copy to `terraform.tfvars` (git-ignored) and replace placeholder values.
+# Populate the Secret Manager secret version out-of-band; never commit credentials.
+
+project_id      = "your-gcp-project-id"
+region          = "us-central1"
+service_name    = "voyager-concierge"
+container_image = "us-central1-docker.pkg.dev/your-gcp-project-id/voyager-concierge/voyager-concierge:latest"
+
+# Runtime configuration
+use_vertex_ai    = true
+enable_cloud_dlp = false
+session_backend  = "vertex_ai"
+memory_backend   = "vertex_ai"
+log_level        = "INFO"
+
+# Scaling and resource limits
+min_instances = 0
+max_instances = 5
+
+labels = {
+  environment = "dev"
+}

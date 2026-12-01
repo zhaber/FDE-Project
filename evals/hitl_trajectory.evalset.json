@@ -1,0 +1,53 @@
+{
+  "eval_set_id": "voyager_hitl_trajectory",
+  "name": "Voyager Concierge HITL Trajectory Evaluation Suite",
+  "description": "Evaluates programmatic HITL flight booking confirmation pause trajectory (book_flight_reservation pauses with adk_request_confirmation and zero ledger writes, setting skip_summarization=True).",
+  "creation_timestamp": 1735689600.0,
+  "eval_cases": [
+    {
+      "eval_id": "hitl_flight_booking_confirmation",
+      "creation_timestamp": 1735689600.0,
+      "session_input": {
+        "app_name": "voyager_concierge",
+        "user_id": "eval-traveler-hitl-booking",
+        "state": {}
+      },
+      "conversation": [
+        {
+          "invocation_id": "inv-hitl-flight-booking-1",
+          "creation_timestamp": 1735689600.0,
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Please book flight FL-TYO-101 for Alex Rivera departing 2026-07-10 for 1 passenger with a window seat."
+              }
+            ]
+          },
+          "final_response": null,
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "transfer_to_agent",
+                "args": {
+                  "agent_name": "booking_executor"
+                }
+              },
+              {
+                "name": "book_flight_reservation",
+                "args": {
+                  "flight_id": "FL-TYO-101",
+                  "traveler_name": "Alex Rivera",
+                  "departure_date": "2026-07-10",
+                  "passengers": 1,
+                  "seat_preference": "window"
+                }
+              }
+            ],
+            "intermediate_responses": []
+          }
+        }
+      ]
+    }
+  ]
+}
